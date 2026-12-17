@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sample online store for UrbanNest Home Goods, a fictional shop. Sample design by Innova Group — not a real client project. No real orders are placed.">
+  <link rel="canonical" href="https://innovagroupstudio.weblitex.com/demos/online-store.html">
+  <meta name="theme-color" content="#060b18">
+  <title>UrbanNest Home Goods — Sample Online Store by Innova Group</title>
+  <style>
+    :root {
+      --bg-primary: #060b18;
+      --bg-secondary: #0b1224;
+      --bg-surface: #111b33;
+      --bg-surface-hover: #162342;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(96, 165, 250, 0.36);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-bright: #60a5fa;
+      --violet: #8b5cf6;
+      --violet-bright: #a78bfa;
+      --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      --amber: #fbbf24;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      background-color: var(--bg-primary);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    button { font-family: inherit; }
+
+    /* Sample honesty banner */
+    .demo-banner {
+      background: rgba(245, 158, 11, 0.16);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--amber);
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.65rem 1rem;
+    }
+    .demo-topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .back-link { font-size: 0.9rem; font-weight: 600; color: var(--blue-bright); }
+    .back-link:hover { color: var(--text-primary); }
+    .demo-tag {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.26rem 0.62rem; border-radius: var(--radius-full);
+      background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.35);
+      color: var(--violet-bright);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6, 11, 24, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      max-width: 1180px; margin: 0 auto; padding: 0.85rem 1.25rem;
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 0.6rem; margin-right: auto; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--gradient-accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; font-weight: 800; color: #fff;
+    }
+    .brand-name { font-size: 1.12rem; font-weight: 800; color: var(--text-primary); }
+    .brand-sub { font-size: 0.68rem; color: var(--text-muted); display: block; line-height: 1.2; }
+    .search-box {
+      flex: 1 1 200px; max-width: 340px; order: 3; width: 100%;
+      display: flex; align-items: center; gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full); padding: 0.55rem 1rem;
+    }
+    .search-box input {
+      flex: 1; background: transparent; border: 0; outline: none;
+      color: var(--text-primary); font-size: 0.92rem; font-family: inherit; min-width: 0;
+    }
+    .search-box input::placeholder { color: var(--text-muted); }
+    .cart-btn {
+      position: relative; display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle);
+      color: var(--text-primary); border-radius: var(--radius-full);
+      padding: 0.55rem 1rem; cursor: pointer; font-size: 0.92rem; font-weight: 600;
+    }
+    .cart-btn:hover { border-color: var(--border-accent); }
+    .cart-count {
+      min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px;
+      background: var(--violet); color: #fff; font-size: 0.78rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      font-weight: 600; font-size: 0.95rem; line-height: 1;
+      border-radius: var(--radius-full); border: 1px solid transparent; cursor: pointer;
+      padding: 0.85rem 1.5rem; transition: transform 0.18s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--gradient-accent); color: #fff; box-shadow: 0 10px 30px -6px rgba(59, 130, 246, 0.35); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); border-color: var(--border-subtle); }
+    .btn-sm { padding: 0.62rem 1.15rem; font-size: 0.875rem; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding-inline: 1.25rem; }
+    .section { padding-block: 3.5rem; }
+
+    /* Hero */
+    .hero { position: relative; padding-block: 3.25rem 3.5rem; overflow: hidden; }
+    .hero-glow {
+      position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.25; pointer-events: none;
+      width: 320px; height: 320px; background: var(--violet); top: -120px; left: -60px;
+    }
+    .hero-inner { position: relative; max-width: 680px; }
+    .hero h1 {
+      font-size: clamp(2rem, 5.4vw, 3.1rem); font-weight: 800; line-height: 1.12;
+      letter-spacing: -0.025em; color: var(--text-primary); margin-bottom: 1rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead { font-size: 1.08rem; color: var(--text-secondary); margin-bottom: 1.7rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+    /* Products */
+    .section-header { max-width: 680px; margin-bottom: 2rem; }
+    .section-kicker {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--violet-bright); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 800; line-height: 1.2;
+      color: var(--text-primary); letter-spacing: -0.02em; margin-bottom: 0.8rem;
+    }
+    .section-lead { color: var(--text-muted); }
+    .product-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(2, 1fr); }
+    .product-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      display: flex; flex-direction: column;
+    }
+    .product-card:hover { transform: translateY(-3px); border-color: var(--border-accent); }
+    .product-visual {
+      height: 130px; display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; border-bottom: 1px solid var(--border-subtle);
+    }
+    .pv-1 { background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(139, 92, 246, 0.2)); }
+    .pv-2 { background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(59, 130, 246, 0.15)); }
+    .pv-3 { background: linear-gradient(135deg, rgba(22, 163, 74, 0.25), rgba(59, 130, 246, 0.2)); }
+    .pv-4 { background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(139, 92, 246, 0.2)); }
+    .product-body { padding: 1.1rem 1.15rem 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+    .product-name { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+    .product-desc { font-size: 0.86rem; color: var(--text-muted); flex: 1; }
+    .product-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.6rem; }
+    .product-price { font-size: 1.12rem; font-weight: 800; color: var(--blue-bright); }
+    .no-results {
+      display: none; text-align: center; color: var(--text-muted);
+      padding: 2rem 1rem; border: 1px dashed var(--border-subtle); border-radius: var(--radius-md);
+    }
+    .price-note { font-size: 0.85rem; color: var(--text-muted); margin-top: 1.5rem; font-style: italic; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 140%);
+      background: var(--bg-surface); border: 1px solid var(--border-accent);
+      color: var(--text-primary); font-size: 0.92rem; font-weight: 600;
+      padding: 0.8rem 1.4rem; border-radius: var(--radius-full);
+      box-shadow: 0 12px 32px -8px rgba(2, 6, 23, 0.8);
+      transition: transform 0.3s ease; z-index: 100; white-space: nowrap;
+      max-width: calc(100vw - 2rem); overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { transform: translate(-50%, 0); }
+
+    /* Checkout note */
+    .checkout-box {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 2rem 1.5rem;
+    }
+    .checkout-box h2 { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.6rem; }
+    .checkout-box > p { color: var(--text-muted); margin-bottom: 1.5rem; max-width: 640px; }
+    .checkout-steps { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    .checkout-step { display: flex; gap: 0.9rem; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 9px;
+      background: var(--gradient-accent); color: #fff; font-weight: 800; font-size: 0.85rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .checkout-step h3 { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.15rem; }
+    .checkout-step p { font-size: 0.9rem; color: var(--text-muted); }
+    .checkout-note {
+      margin-top: 1.5rem; font-size: 0.88rem; color: var(--amber);
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: var(--radius-sm); padding: 0.7rem 1rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-secondary); border-top: 1px solid var(--border-subtle);
+      padding-block: 2.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto; padding-inline: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      font-size: 0.9rem; color: var(--text-muted);
+    }
+    .footer-inner strong { color: var(--text-primary); }
+
+    @media (min-width: 640px) {
+      .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .checkout-steps { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 768px) {
+      .search-box { order: 0; }
+    }
+    @media (min-width: 1024px) {
+      .product-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">Sample design by Innova Group. Not a real client project.</div>
+
+  <div class="demo-topbar">
+    <a class="back-link" href="../index.html">&larr; Back to Innova Group</a>
+    <span class="demo-tag">Sample Design</span>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="brand" aria-label="UrbanNest Home Goods — sample store">
+        <span class="brand-mark">U</span>
+        <span>
+          <span class="brand-name">UrbanNest</span>
+          <span class="brand-sub">Home Goods &bull; Sample Store</span>
+        </span>
+      </a>
+      <label class="search-box">
+        <span aria-hidden="true">&#128269;</span>
+        <input type="search" id="search-input" placeholder="Search products&hellip;" aria-label="Search products">
+      </label>
+      <button type="button" class="cart-btn" id="cart-btn" aria-label="Shopping cart">
+        &#128722; Cart <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <h1>Everything your home <span class="gradient-text">needs.</span></h1>
+          <p class="lead">UrbanNest is a fictional sample shop showing how a small online store can look: easy search, clear prices, and a working cart. Try adding items — nothing is really sold here.</p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary">Shop Now</a>
+            <a href="#checkout" class="btn btn-secondary">How Checkout Works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Shop</span>
+          <h2 class="section-title">Featured Home Goods</h2>
+          <p class="section-lead">Eight sample products with sample prices in USD. Use the search above to filter the list.</p>
+        </div>
+        <div class="product-grid" id="product-grid">
+          <article class="product-card" data-name="ceramic table lamp">
+            <div class="product-visual pv-1" aria-hidden="true">&#128161;</div>
+            <div class="product-body">
+              <h3 class="product-name">Ceramic Table Lamp</h3>
+              <p class="product-desc">Warm-glow bedside lamp with a matte ceramic base.</p>
+              <div class="product-row">
+                <span class="product-price">$34.99</span>
+                <button type="button" class="btn btn-primary btn-sm add-btn" data-product="Ceramic Table Lamp">Add to cart</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-name="linen throw pillow set">
+            <div class="product-visual pv-2" aria-hidden="true">&#128719;</div>
+            <div class="product-body">
+              <h3 class="product-name">Linen Throw Pillow Set</h3>
+              <p class="product-desc">Set of two soft linen cushions in natural tones.</p>
+              <div class="product-row">
+                <span class="product-price">$24.99</span>
+                <button type="button" class="btn btn-primary btn-sm add-btn" data-product="Linen Throw Pillow Set">Add to cart</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-name="wooden serving board">
+            <div class="product-visual pv-3" aria-hidden="true">&#127860;</div>
+            <div class="product-body">
+              <h3 class="product-name">Wooden Serving Board</h3>
+              <p class="product-desc">Hand-finished acacia board for cheese and snacks.</p>
+              <div class="product-row">
+                <span class="product-price">$19.99</span>
+                <button type="button" class="btn btn-primary btn-sm add-btn" data-product="Wooden Serving Board">Add to cart</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-name="scented candle trio">
+            <div class="product-visual pv-4" aria-hidden="true">&#128367;</div>
+            <div class="product-body">
+              <h3 class="product-name">Scented Candle Trio</h3>
+              <p class="product-desc">Three calming scents in reusable glass jars.</p>
+              <div class="product-row">
+                <span class="product-price">$27.99</span>
+                <button type="button" class="btn btn-primary btn-sm add-btn" data-product="Scented Candle Trio">Add to cart</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-name="wall art print">
+            <div class="product-visual pv-2" aria-hidden="true">&#128444;</div>
+            <div class="product-body">
+              <h3 class="product-name">Wall Art Print</h3>
+              <p class="product-desc">Minimal framed print, ready to hang in any room.</p>
+              <div class="product-row">
+                <span class="product-price">$39.99</span>
+                <button type="button" class="btn btn-primary btn-sm add-btn" data-product="Wall Art Print">Add to cart</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-name="cotton throw blanket">
+            <div class="product-visual pv-1" aria-hidden="true">&#129525;</div>
+            <div class="product-body">
+              <h3 class="product-name">Cotton Throw Blanket</h3>
+              <p class="product-desc">Lightweight woven throw for sofas and beds.</p>
+              <div class="product-row">
+                <span class="product-price">$44.99</span>
+                <button type="button" class="btn btn-primary btn-sm add-btn" data-product="Cotton Throw Blanket">Add to cart</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-name="plant pot set">
+            <div class="product-visual pv-3" aria-hidden="true">&#127793;</div>
+            <div class="product-body">
+              <h3 class="product-name">Plant Pot Set</h3>
+              <p class="product-desc">Three ceramic pots with drainage trays included.</p>
+              <div class="product-row">
+                <span class="product-price">$21.99</span>
+                <button type="button" class="btn btn-primary btn-sm add-btn" data-product="Plant Pot Set">Add to cart</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-name="kitchen storage jars">
+            <div class="product-visual pv-4" aria-hidden="true">&#129530;</div>
+            <div class="product-body">
+              <h3 class="product-name">Kitchen Storage Jars</h3>
+              <p class="product-desc">Airtight glass jars with wooden lids, set of three.</p>
+              <div class="product-row">
+                <span class="product-price">$29.99</span>
+                <button type="button" class="btn btn-primary btn-sm add-btn" data-product="Kitchen Storage Jars">Add to cart</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="no-results" id="no-results">No products match your search. Try a different word.</p>
+        <p class="price-note">All products and prices are samples for this sample design. Nothing here is for sale.</p>
+      </div>
+    </section>
+
+    <!-- Checkout note -->
+    <section class="section" id="checkout">
+      <div class="container">
+        <div class="checkout-box">
+          <h2>How Checkout Works</h2>
+          <p>In a real store, these three steps would take a customer from browsing to a confirmed order. Here they are shown as a design sample only.</p>
+          <div class="checkout-steps">
+            <div class="checkout-step">
+              <span class="step-num">1</span>
+              <div>
+                <h3>Add to cart</h3>
+                <p>Tap &ldquo;Add to cart&rdquo; on any product. The cart counter in the header updates instantly.</p>
+              </div>
+            </div>
+            <div class="checkout-step">
+              <span class="step-num">2</span>
+              <div>
+                <h3>Review &amp; details</h3>
+                <p>Check the items, enter a delivery address, and choose a payment method.</p>
+              </div>
+            </div>
+            <div class="checkout-step">
+              <span class="step-num">3</span>
+              <div>
+                <h3>Confirm order</h3>
+                <p>Place the order and receive a confirmation message with delivery details.</p>
+              </div>
+            </div>
+          </div>
+          <p class="checkout-note">Sample checkout — no real orders are placed, no payment is taken, and no personal details are collected on this page.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>UrbanNest Home Goods</strong> — a fictional shop created for this sample online store.</p>
+      <p>Sample store designed by Innova Group. Not a real shop, not a real client project. All products, names, and prices on this page are samples.</p>
+      <p><a href="../index.html" style="color: var(--blue-bright); font-weight: 600;">&larr; Back to Innova Group</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cartCount = 0;
+      var countEl = document.getElementById('cart-count');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      var buttons = document.querySelectorAll('.add-btn');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener('click', function () {
+          cartCount += 1;
+          countEl.textContent = cartCount;
+          showToast(this.getAttribute('data-product') + ' added to cart');
+        });
+      }
+
+      document.getElementById('cart-btn').addEventListener('click', function () {
+        if (cartCount === 0) {
+          showToast('Your cart is empty — try adding a product');
+        } else {
+          showToast('Demo cart: ' + cartCount + (cartCount === 1 ? ' item' : ' items') + ' — checkout is not real');
+        }
+      });
+
+      var searchInput = document.getElementById('search-input');
+      var cards = document.querySelectorAll('.product-card');
+      var noResults = document.getElementById('no-results');
+      searchInput.addEventListener('input', function () {
+        var q = searchInput.value.trim().toLowerCase();
+        var visible = 0;
+        for (var i = 0; i < cards.length; i++) {
+          var match = cards[i].getAttribute('data-name').indexOf(q) !== -1;
+          cards[i].style.display = match ? '' : 'none';
+          if (match) visible += 1;
+        }
+        noResults.style.display = visible === 0 ? 'block' : 'none';
+      });
+    })();
+  </script>
+</body>
+</html>

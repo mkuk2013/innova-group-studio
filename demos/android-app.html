@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sample web preview of an Android business companion app concept for BrightFix Home Services. Sample design by Innova Group — not a real client project.">
+  <link rel="canonical" href="https://innovagroupstudio.weblitex.com/demos/android-app.html">
+  <meta name="theme-color" content="#060b18">
+  <title>BrightFix App — Sample Android App Preview by Innova Group</title>
+  <style>
+    :root {
+      --bg-primary: #060b18;
+      --bg-secondary: #0b1224;
+      --bg-surface: #111b33;
+      --bg-surface-hover: #162342;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(96, 165, 250, 0.36);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-bright: #60a5fa;
+      --violet: #8b5cf6;
+      --violet-bright: #a78bfa;
+      --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      --whatsapp: #16a34a;
+      --amber: #fbbf24;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      background-color: var(--bg-primary);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    button { font-family: inherit; }
+
+    /* Sample honesty banner */
+    .demo-banner {
+      background: rgba(245, 158, 11, 0.16);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--amber);
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.65rem 1rem;
+    }
+    .demo-topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .back-link { font-size: 0.9rem; font-weight: 600; color: var(--blue-bright); }
+    .back-link:hover { color: var(--text-primary); }
+    .demo-tag {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.26rem 0.62rem; border-radius: var(--radius-full);
+      background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.35);
+      color: var(--violet-bright);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding-inline: 1.25rem; }
+    .page-head { text-align: center; max-width: 680px; margin: 0 auto; padding-block: 2.5rem 0.5rem; }
+    .page-head h1 {
+      font-size: clamp(1.9rem, 5vw, 2.7rem); font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 0.9rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .page-head p { color: var(--text-muted); font-size: 1.05rem; }
+
+    /* Phone layout */
+    .phone-stage { display: flex; justify-content: center; padding-block: 2.5rem 1rem; }
+    .phone-frame {
+      width: 340px; max-width: calc(100vw - 2.5rem);
+      background: #020617;
+      border: 3px solid rgba(148, 163, 184, 0.35);
+      border-radius: 36px;
+      box-shadow: 0 24px 60px -12px rgba(2, 6, 23, 0.9), 0 0 0 8px rgba(17, 27, 51, 0.6);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .phone-status {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.7rem 1.3rem 0.4rem; font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);
+    }
+    .phone-notch {
+      width: 96px; height: 20px; margin: 0 auto 0.2rem;
+      background: #020617; border-radius: 0 0 12px 12px;
+      border: 1px solid rgba(148, 163, 184, 0.2); border-top: 0;
+    }
+    .app-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.55rem 1.15rem 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .app-brand { display: flex; align-items: center; gap: 0.55rem; }
+    .app-mark {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--gradient-accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #fff; font-size: 1.05rem;
+    }
+    .app-name { font-size: 1rem; font-weight: 800; color: var(--text-primary); line-height: 1.15; }
+    .app-sub { font-size: 0.66rem; color: var(--text-muted); display: block; }
+    .app-bell {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-subtle);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .app-body { padding: 1.1rem 1.15rem 1.25rem; min-height: 430px; }
+    .app-screen { display: none; }
+    .app-screen.active { display: block; }
+    .app-greeting { font-size: 1.25rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem; }
+    .app-subtext { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.1rem; }
+    .app-card {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 1rem 1.1rem; margin-bottom: 0.85rem;
+    }
+    .app-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.3rem; }
+    .app-card p { font-size: 0.86rem; color: var(--text-muted); }
+    .app-card .card-tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--violet-bright);
+      background: rgba(139, 92, 246, 0.14); border-radius: var(--radius-full);
+      padding: 0.2rem 0.55rem; margin-bottom: 0.5rem;
+    }
+    .quick-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 0.85rem; }
+    .quick-action {
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 0.85rem 0.4rem; text-align: center;
+      font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); cursor: pointer;
+    }
+    .quick-action span { display: block; font-size: 1.3rem; margin-bottom: 0.3rem; }
+    .quick-action:hover { border-color: var(--border-accent); }
+    .app-btn {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--gradient-accent); color: #fff; font-weight: 700; font-size: 0.95rem;
+      border: 0; border-radius: var(--radius-full); padding: 0.85rem 1rem; cursor: pointer;
+    }
+    .app-btn:hover { filter: brightness(1.08); }
+    .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin: 0.9rem 0 0.35rem; }
+    .form-input, .form-select {
+      width: 100%; padding: 0.75rem 0.9rem; font-size: 0.95rem; font-family: inherit;
+      color: var(--text-primary); background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); outline: none;
+    }
+    .form-input:focus, .form-select:focus { border-color: var(--blue-bright); }
+    .form-select option { background: var(--bg-surface); color: var(--text-primary); }
+    .form-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.7rem; text-align: center; }
+    .success-box {
+      display: none; margin-top: 1rem; padding: 0.9rem 1rem; border-radius: var(--radius-sm);
+      background: rgba(22, 163, 74, 0.14); border: 1px solid rgba(22, 163, 74, 0.45);
+      color: #86efac; font-size: 0.9rem; font-weight: 600;
+    }
+    .success-box.show { display: block; }
+    .service-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 0.9rem 1rem; margin-bottom: 0.7rem;
+    }
+    .service-row h3 { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+    .service-row p { font-size: 0.82rem; color: var(--text-muted); }
+    .service-price { font-size: 0.95rem; font-weight: 800; color: var(--blue-bright); white-space: nowrap; }
+    .tab-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(11, 18, 36, 0.95);
+    }
+    .tab-btn {
+      background: transparent; border: 0; cursor: pointer;
+      padding: 0.8rem 0.3rem 0.95rem; font-size: 0.8rem; font-weight: 600;
+      color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+    }
+    .tab-btn span.icon { font-size: 1.2rem; }
+    .tab-btn.active { color: var(--blue-bright); }
+
+    /* Explanation below the phone */
+    .explain { max-width: 680px; margin: 0 auto; padding-block: 1.5rem 4rem; text-align: center; }
+    .explain h2 { font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.7rem; }
+    .explain p { color: var(--text-muted); margin-bottom: 0.9rem; }
+    .explain .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-top: 1.4rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      font-weight: 600; font-size: 0.95rem; line-height: 1;
+      border-radius: var(--radius-full); border: 1px solid transparent; cursor: pointer;
+      padding: 0.85rem 1.5rem; transition: transform 0.18s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--gradient-accent); color: #fff; box-shadow: 0 10px 30px -6px rgba(59, 130, 246, 0.35); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); border-color: var(--border-subtle); }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-secondary); border-top: 1px solid var(--border-subtle);
+      padding-block: 2.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto; padding-inline: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      font-size: 0.9rem; color: var(--text-muted);
+    }
+    .footer-inner strong { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">Sample design by Innova Group. Not a real client project.</div>
+
+  <div class="demo-topbar">
+    <a class="back-link" href="../index.html">&larr; Back to Innova Group</a>
+    <span class="demo-tag">Sample Design</span>
+  </div>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>BrightFix App — <span class="gradient-text">Android Concept</span></h1>
+      <p>Tap the tabs at the bottom of the phone to switch between Home, Book, and Services. Everything inside the phone is a clickable sample.</p>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone-frame" role="img" aria-label="Sample Android app preview for BrightFix Home Services">
+        <div class="phone-status">
+          <span>9:41</span>
+          <span aria-hidden="true">&#128246; &#128267; &#128267;</span>
+        </div>
+        <div class="phone-notch" aria-hidden="true"></div>
+
+        <div class="app-header">
+          <div class="app-brand">
+            <span class="app-mark">B</span>
+            <span>
+              <span class="app-name">BrightFix</span>
+              <span class="app-sub">Home Services App &bull; Sample</span>
+            </span>
+          </div>
+          <span class="app-bell" aria-hidden="true">&#128276;</span>
+        </div>
+
+        <div class="app-body">
+          <!-- HOME SCREEN -->
+          <section class="app-screen active" id="screen-home" aria-label="Home screen">
+            <p class="app-greeting">Hello!</p>
+            <p class="app-subtext">What does your home need today?</p>
+            <div class="quick-actions">
+              <button type="button" class="quick-action" data-goto="book"><span aria-hidden="true">&#128197;</span>Book</button>
+              <button type="button" class="quick-action" data-goto="services"><span aria-hidden="true">&#128736;</span>Services</button>
+              <button type="button" class="quick-action" data-goto="home"><span aria-hidden="true">&#128172;</span>Support</button>
+            </div>
+            <div class="app-card">
+              <span class="card-tag">Sample booking</span>
+              <h3>Your next visit</h3>
+              <p>Deep Home Cleaning — sample date and time shown for design purposes only. No real booking exists.</p>
+            </div>
+            <div class="app-card">
+              <span class="card-tag">Sample offer</span>
+              <h3>First visit discount</h3>
+              <p>Sample offer text for this sample design. Real offers would be set by the business.</p>
+            </div>
+            <button type="button" class="app-btn" data-goto="book">Book a Service</button>
+          </section>
+
+          <!-- BOOK SCREEN -->
+          <section class="app-screen" id="screen-book" aria-label="Book a service screen">
+            <p class="app-greeting">Book a Service</p>
+            <p class="app-subtext">Pick a service and a day. This is a sample form — nothing is sent anywhere.</p>
+            <form id="booking-form">
+              <label class="form-label" for="bk-name">Your name</label>
+              <input class="form-input" type="text" id="bk-name" placeholder="e.g. Alex" required>
+              <label class="form-label" for="bk-service">Service</label>
+              <select class="form-select" id="bk-service" required>
+                <option value="" selected>Choose a service</option>
+                <option>Leak &amp; Tap Repair — from $49</option>
+                <option>Deep Home Cleaning — from $79</option>
+                <option>Electrical Fixes — from $69</option>
+                <option>Painting &amp; Touch-ups — from $89</option>
+                <option>Appliance Installation — from $59</option>
+                <option>Garden &amp; Outdoor Care — from $55</option>
+              </select>
+              <label class="form-label" for="bk-date">Preferred date</label>
+              <input class="form-input" type="date" id="bk-date" required>
+              <div style="height: 1rem;"></div>
+              <button type="submit" class="app-btn">Confirm Booking</button>
+            </form>
+            <div class="success-box" id="booking-success" role="status">
+              Sample booking saved on this page only. No data was sent anywhere and no real visit was booked.
+            </div>
+            <p class="form-note">Sample form — your details stay in your browser and are never sent to any server.</p>
+          </section>
+
+          <!-- SERVICES SCREEN -->
+          <section class="app-screen" id="screen-services" aria-label="Services screen">
+            <p class="app-greeting">Our Services</p>
+            <p class="app-subtext">Sample services and sample starting prices for this sample design.</p>
+            <div class="service-row">
+              <div><h3>Leak &amp; Tap Repair</h3><p>Drips, leaks &amp; running toilets</p></div>
+              <span class="service-price">$49+</span>
+            </div>
+            <div class="service-row">
+              <div><h3>Deep Home Cleaning</h3><p>Top-to-bottom home clean</p></div>
+              <span class="service-price">$79+</span>
+            </div>
+            <div class="service-row">
+              <div><h3>Electrical Fixes</h3><p>Sockets, switches &amp; fans</p></div>
+              <span class="service-price">$69+</span>
+            </div>
+            <div class="service-row">
+              <div><h3>Painting &amp; Touch-ups</h3><p>Fresh coats &amp; scuff repair</p></div>
+              <span class="service-price">$89+</span>
+            </div>
+            <div class="service-row">
+              <div><h3>Appliance Installation</h3><p>Washers, dishwashers &amp; TVs</p></div>
+              <span class="service-price">$59+</span>
+            </div>
+            <div class="service-row">
+              <div><h3>Garden &amp; Outdoor Care</h3><p>Lawns, hedges &amp; patios</p></div>
+              <span class="service-price">$55+</span>
+            </div>
+            <button type="button" class="app-btn" data-goto="book">Book One of These</button>
+          </section>
+        </div>
+
+        <nav class="tab-bar" aria-label="App navigation">
+          <button type="button" class="tab-btn active" data-tab="home" aria-current="page"><span class="icon" aria-hidden="true">&#127968;</span>Home</button>
+          <button type="button" class="tab-btn" data-tab="book"><span class="icon" aria-hidden="true">&#128197;</span>Book</button>
+          <button type="button" class="tab-btn" data-tab="services"><span class="icon" aria-hidden="true">&#128736;</span>Services</button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="explain">
+      <h2>What Is This Preview?</h2>
+      <p>This page is a web preview of an Android app concept designed by Innova Group. It shows how a business companion app could look and feel on a phone: a home screen with quick actions, a booking form, and a services list with prices.</p>
+      <p>The real app would be built for Android with working bookings, notifications, and your business branding. BrightFix is a fictional business made up for this sample — it is not a real company, and no data entered in the sample form is sent or stored anywhere.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#contact">Get an App Like This</a>
+        <a class="btn btn-secondary" href="../index.html">&larr; Back to Innova Group</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>BrightFix App</strong> — a fictional app concept created for this sample preview.</p>
+      <p>Sample app designed by Innova Group. Not a real app, not a real client project. All names, services, and prices on this page are samples.</p>
+      <p><a href="../index.html" style="color: var(--blue-bright); font-weight: 600;">&larr; Back to Innova Group</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.tab-btn');
+      var screens = {
+        home: document.getElementById('screen-home'),
+        book: document.getElementById('screen-book'),
+        services: document.getElementById('screen-services')
+      };
+
+      function showTab(name) {
+        for (var key in screens) {
+          screens[key].classList.toggle('active', key === name);
+        }
+        for (var i = 0; i < tabs.length; i++) {
+          var active = tabs[i].getAttribute('data-tab') === name;
+          tabs[i].classList.toggle('active', active);
+          if (active) { tabs[i].setAttribute('aria-current', 'page'); }
+          else { tabs[i].removeAttribute('aria-current'); }
+        }
+      }
+
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener('click', function () {
+          showTab(this.getAttribute('data-tab'));
+        });
+      }
+
+      var gotoBtns = document.querySelectorAll('[data-goto]');
+      for (var j = 0; j < gotoBtns.length; j++) {
+        gotoBtns[j].addEventListener('click', function () {
+          showTab(this.getAttribute('data-goto'));
+        });
+      }
+
+      document.getElementById('booking-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('booking-success').classList.add('show');
+      });
+    })();
+  </script>
+</body>
+</html>
